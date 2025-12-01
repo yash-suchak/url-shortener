@@ -1,19 +1,15 @@
-import express from "express"
-import URL from "../model/url.js"
+import express from "express";
 
-const router = express.Router()
+const router = express.Router();
 
-router.get("/", async (req,res) => {
-  const urls = await URL.find({})
-  const shortId = req.query.id;
+//Signup
+router.route("/signup").get((req, res) => {
+  return res.render("signup");
+});
 
-  res.render("homepage",{
-    urls,
-    shortId
-  })
-}).get("/submit", (req,res) => {
-  res.render("home")
-})
+//Login
+router.route("/login").get((req, res) => {
+  return res.render("login");
+});
 
-
-export default router
+export default router;

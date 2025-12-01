@@ -9,26 +9,31 @@
     <body>
     </label>
         <h1 class="heading">Shi.ny - Shorten URLs like never before</h1>
-        <% if (locals.shortId) { %>
-         <h2>Here's your URL: https://shiny-happiness-p47jw67xxr39ppj-8001.app.github.dev/url/<%= shortId %></h2>
+        <% if (locals.newUser) { %>
+            <h3>Welcome <%= newUser.name %></h3>
         <% } %>
-        <table class="urls">
-            <tbody class="table-body">
-                <tr>
-                    <th>Sr.no</th>
-                    <th>Short url</th>
-                    <th> Redirect url</th>
-                    <th>Clicks</th>
-                </tr>
-                <% urls.forEach((url , index) => { %>
+        <% if (locals.shortId) { %>
+         <h2>Here's your URL: <a href="https://zgd5y5-8001.csb.app/URL/<%= shortId %>" target="">https://zgd5y5-8001.csb.app/URL/<%= shortId %></a></h2>
+        <% } %>
+        <% if (locals.urls) { %>
+            <table class="urls">
+                <tbody class="table-body">
                     <tr>
-                        <td><%= index+1 %>.</td>
-                        <td> <%= url.shortId %></li>
-                        <td><%= url.redirectURL %></td>
-                        <td><%= url.visitHistory.length %></td>
+                        <th>Sr.no</th>
+                        <th>Short url</th>
+                        <th> Redirect url</th>
+                        <th>Clicks</th>
                     </tr>
-                <% }) %>
-            </tbody>
-        </table>
+                    <% urls.forEach((url , index) => { %>
+                        <tr>
+                            <td><%= index+1 %>.</td>
+                            <td> <%= url.shortId %></li>
+                            <td><%= url.redirectURL %></td>
+                            <td><%= url.visitHistory.length %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        <% } %>
     </body>
 </html>

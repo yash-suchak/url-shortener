@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signup</title>
+  </head>
+  <body>
+    <h1>Shi.ny - Shorten URLs like never before</h1>
+    <h2>Already Signed In? Login:</h2>
+    <form id="loginForm" method="post" action="/user/login">
+      <label>
+        Email:
+        <input
+          id="signupEmail"
+          type="email"
+          name="email"
+          placeholder="for example: johndoe@example.com "
+        />
+      </label>
+      <br />
+      <label>
+        Password:
+        <input
+          id="password"
+          type="password"
+          name="password"
+          placeholder="shhh...example password is still a password... "
+        />
+      </label>
+      <br />
+      <button type="submit">Login</button>
+      <br />
+      <% if (locals.error) { %>
+      <h4><%= error %></h4>
+      <% } %>
+    </form>
+  </body>
+</html>
